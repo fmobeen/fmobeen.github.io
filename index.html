@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem("portfolio-theme"); } catch (e) {}
+    var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
 <style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Faria Mobeen | Software Engineer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -25,9 +33,47 @@
   --body:"Public Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
+html[data-theme="dark"]{
+  --canvas:#171A14;
+  --tan:#25291F;
+  --paper:#F4F0E8;
+  --ink:#F1EEE7;
+  --muted:#C1BEA9;
+  --forest:#AEBB82;
+  --olive:#9AAA70;
+  --pink:#D1A6B8;
+  --rule:#343829;
+  --rule-dark:#4A4E3C;
+  color-scheme:dark;
+}
+html:not([data-theme="dark"]){
+  color-scheme:light;
+}
+html[data-theme="dark"] .feature{
+  background:#2E3824;
+  border-color:#697650;
+  box-shadow:0 14px 34px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.04);
+}
+html[data-theme="dark"] .proj{
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+html[data-theme="dark"] .proj:hover{
+  box-shadow:0 18px 40px rgba(0,0,0,.34);
+}
+html[data-theme="dark"] .proj .stack li{
+  background:rgba(209,166,184,.12);
+  border-color:rgba(209,166,184,.22);
+}
+html[data-theme="dark"] .contact{
+  background:#20251A;
+  border-top:1px solid var(--rule);
+}
+html[data-theme="dark"] .theme-toggle{
+  box-shadow:0 5px 14px rgba(0,0,0,.22);
+}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--canvas);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased;transition:background-color .25s ease,color .25s ease}
 h1,h2,h3,p,ul,dl,dd{margin:0}
 ul{padding:0}
 ::selection{background:var(--pink);color:var(--ink)}
@@ -43,8 +89,18 @@ a:hover{background-color:var(--pink);color:var(--ink);text-decoration-color:tran
 .brand{font:700 1.05rem/1.3 var(--display);letter-spacing:-.01em;text-decoration:none;color:var(--forest)}
 .brand:hover{color:var(--ink)}
 .nav{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem}
+.nav-actions{display:flex;align-items:center;gap:.85rem}
 .nav a{font:500 .92rem/1.5 var(--body);color:var(--muted);text-decoration:none;padding:.05em .3em;margin:-.05em -.3em}
 .nav a:hover{color:var(--ink);background-color:var(--pink)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:.3em;right:.3em;bottom:-.18rem;height:1px;background:var(--forest);transform:scaleX(0);transform-origin:right;transition:transform .22s ease}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid var(--rule-dark);border-radius:999px;background:var(--tan);color:var(--forest);cursor:pointer;box-shadow:0 4px 12px rgba(49,64,33,.06);transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.theme-toggle:hover{transform:translateY(-1px);background:var(--pink);border-color:var(--forest);box-shadow:0 7px 16px rgba(49,64,33,.12)}
+.theme-toggle svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="dark"] .theme-toggle .icon-sun{display:none}
+html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem 4.5rem;align-items:end;padding-block:4rem 4.5rem;border-top:1px solid var(--rule)}
@@ -87,8 +143,10 @@ a:hover{background-color:var(--pink);color:var(--ink);text-decoration-color:tran
 .tags{font:400 .78rem/1.8 var(--mono);color:var(--muted)}
 
 /* projects: one wide olive feature, two smaller tan cards */
-.proj{background:var(--tan);color:var(--ink);border:1px solid var(--olive);border-radius:6px;padding:1.75rem;transition:transform .25s ease,border-color .25s ease}
-.proj:hover{transform:translateY(-2px);border-color:var(--forest)}
+.proj{position:relative;overflow:hidden;background:var(--tan);color:var(--ink);border:1px solid var(--olive);border-radius:8px;padding:1.75rem;box-shadow:0 10px 28px rgba(49,64,33,.055);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background-color .25s ease}
+.proj::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--olive),var(--pink));opacity:.7;transform:scaleX(.32);transform-origin:left;transition:transform .35s ease,opacity .25s ease}
+.proj:hover{transform:translateY(-4px);border-color:var(--forest);box-shadow:0 16px 36px rgba(49,64,33,.13)}
+.proj:hover::before{transform:scaleX(1);opacity:1}
 .proj h3{font:700 1.3rem/1.3 var(--display);letter-spacing:-.01em}
 .proj .meta{margin:.25rem 0 .7rem;font:400 .78rem/1.8 var(--mono);color:var(--muted)}
 .proj p{margin-bottom:.9rem}
@@ -96,13 +154,26 @@ a:hover{background-color:var(--pink);color:var(--ink);text-decoration-color:tran
 .proj li{margin-bottom:.45rem;padding-left:.15rem}
 .proj li::marker{color:var(--olive)}
 .proj .stack{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding-left:0;max-width:none;margin-bottom:1.1rem}
-.proj .stack li{margin:0;padding:.35rem .5rem;border-radius:2px;background:var(--pink);color:var(--ink);font:500 .75rem/1 var(--mono)}
+.proj .stack li{margin:0;padding:.35rem .5rem;border-radius:999px;background:rgba(192,155,172,.38);border:1px solid rgba(49,64,33,.12);color:var(--ink);font:500 .75rem/1 var(--mono);transition:transform .18s ease,background-color .18s ease}
+.proj:hover .stack li{background:rgba(192,155,172,.68)}
+.proj .stack li:hover{transform:translateY(-1px)}
 .feature{background:var(--olive);color:var(--paper);border-color:var(--forest);margin-bottom:1.25rem}
 .feature:hover{border-color:var(--pink)}
 .feature h3{font-size:1.5rem}
 .feature .meta,.feature li::marker{color:var(--paper)}
 .feature :focus-visible{outline-color:var(--paper)}
+.feature .project-links a{color:var(--paper);border-color:rgba(247,241,235,.55)}
+.feature .project-links a:hover{color:var(--ink);border-color:var(--pink)}
 .pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.project-grid .proj{display:flex;flex-direction:column}
+.project-grid .proj p:last-of-type{margin-bottom:0}
+.project-links{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin-top:auto;padding-top:1.15rem}
+.project-links a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.25rem;padding:.45rem .7rem;border:1px solid var(--olive);border-radius:4px;background:rgba(247,241,235,.22);font:600 .84rem/1.5 var(--body);text-decoration:none;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.project-links a:hover{transform:translateY(-2px);background:var(--pink);border-color:var(--forest);box-shadow:0 7px 16px rgba(49,64,33,.12);text-decoration:none}
+.icon{width:1rem;height:1rem;flex:0 0 1rem;fill:currentColor}
+.icon-outbound{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feature-link{color:var(--paper);text-decoration-color:var(--pink)}
 details{margin-top:1.1rem;padding-top:.85rem;border-top:1px solid var(--forest)}
 summary{display:flex;align-items:center;gap:.55rem;width:fit-content;margin-left:-.5rem;padding:.2rem .5rem;border-radius:2px;cursor:pointer;list-style:none;font:600 .9rem/1.5 var(--body);transition:color .2s ease,background-color .2s ease}
 summary::-webkit-details-marker{display:none}
@@ -137,43 +208,102 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
 .contact :focus-visible{outline-color:var(--pink)}
 .contact .btn.primary{background-color:var(--paper);border-color:var(--paper);color:var(--forest)}
 .contact .btn.primary:hover{background-color:var(--pink);border-color:var(--pink);color:var(--ink)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:-50% auto -50% -80%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:rotate(18deg);transition:left .55s ease}
+.btn:hover::after{left:145%}
+.copyrow .btn{display:inline-flex;align-items:center;gap:.5rem}
+.copy-icon{width:.95rem;height:.95rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.25rem;margin-bottom:.9rem}
 .email{font:500 1.05rem/1.4 var(--mono);overflow-wrap:anywhere}
 .contact .note{min-height:1.5rem;margin:0 0 1.4rem;color:var(--tan);font-size:.9rem}
 .links{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-weight:500}
+.links a{display:inline-flex;align-items:center;gap:.45rem}
 .foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--olive);color:var(--tan);font-size:.85rem}
+
+/* Tailored entrance and scroll-reveal motion */
+@keyframes hero-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero>div,.hero>.glance{animation:hero-in .58s cubic-bezier(.22,.72,.28,1) both}
+.hero>.glance{animation-delay:.08s}
 
 @media (max-width:56rem){
   .hero{grid-template-columns:minmax(0,1fr);align-items:start;padding-block:2.75rem 3rem}
   .cols{grid-template-columns:minmax(0,1fr);row-gap:1.4rem;padding-block:2.75rem}
-  .pair{grid-template-columns:minmax(0,1fr)}
+  .pair,.project-grid{grid-template-columns:minmax(0,1fr)}
+  .top{align-items:center}
+  .nav-actions{max-width:100%;gap:.65rem}
+  .nav{gap:.15rem .85rem}
 }
 @media (max-width:36rem){
+  body{font-size:1rem}
+  .wrap{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+  .top{gap:.7rem;padding-block:1rem}
+  .brand{font-size:1rem}
+  .nav-actions{width:100%;justify-content:space-between;align-items:center}
+  .nav{flex:1;gap:.1rem .45rem}
+  .nav a{min-height:44px;display:inline-flex;align-items:center;padding:.25rem .35rem;font-size:.82rem}
+  .nav a::after{display:none}
+  .theme-toggle{width:44px;height:44px;flex:0 0 44px}
+  .hero{padding-block:2.25rem 2.75rem}
+  .hero h1{font-size:clamp(2rem,11vw,2.75rem);margin-bottom:1.1rem}
+  .lede{font-size:1.05rem;margin-bottom:1.5rem}
+  .cta{gap:.65rem}
+  .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .ledger li{grid-template-columns:minmax(0,1fr)}
   .skills>div{grid-template-columns:minmax(0,1fr);gap:.1rem}
   .glance div{grid-template-columns:5.5rem minmax(0,1fr)}
   .role header{display:block}
   .proj{padding:1.25rem}
+  .project-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .project-links a{min-height:44px;justify-content:center;text-align:center}
+  .project-links a:only-child{grid-column:1/-1}
+  .cols{padding-block:2.25rem}
+  .copyrow{align-items:stretch}
+  .email{width:100%}
+  .copyrow .btn{width:100%}
+  .links{gap:.25rem 1.1rem}
+  .links a{min-height:44px}
+  .honors li{padding-block:.65rem}
+  .proj:hover,.project-links a:hover,.theme-toggle:hover,.btn:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
   .proj:hover{transform:none}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="icon-github" viewBox="0 0 24 24">
+    <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+  </symbol>
+  <symbol id="icon-outbound" viewBox="0 0 24 24">
+    <path d="M14 5h5v5M19 5l-9 9M19 14v5H5V5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+  </symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24">
+    <path d="M20.1 14.2A8 8 0 0 1 9.8 3.9 8.5 8.5 0 1 0 20.1 14.2Z"></path>
+  </symbol>
+</svg>
 <header>
   <div class="wrap">
     <div class="top">
       <a class="brand" href="#top">Faria Mobeen</a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#results">Results</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="nav-actions">
+        <nav class="nav" aria-label="Sections">
+          <a href="#results">Results</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+          <svg class="icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          <svg class="icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -294,27 +424,95 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
           </details>
         </article>
 
-        <div class="pair">
+        <div class="project-grid">
+          <article class="proj">
+            <h3>Blood Donation CRUD</h3>
+            <p class="meta">C# full-stack application</p>
+            <ul class="stack"><li>C#</li><li>.NET</li><li>Entity Framework</li><li>SQLite</li></ul>
+            <p>A CRUD application for managing blood-donation candidates and records with a persisted SQLite database.</p>
+            <ul>
+              <li>Implemented entity models, database migrations and candidate management endpoints.</li>
+              <li>Structured the application with controllers, models and an Entity Framework database context.</li>
+            </ul>
+            <div class="project-links"><a href="https://github.com/FariaMobeen/BloodDonationCRUD" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
+          </article>
+
+          <article class="proj">
+            <h3>Calgary Newcomer Kiosk</h3>
+            <p class="meta">Community information application</p>
+            <ul class="stack"><li>React</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+            <p>A React kiosk that centralizes useful information and resources for people arriving in Calgary.</p>
+            <ul>
+              <li>Built a responsive interface for browsing newcomer-focused information.</li>
+              <li>Organized the project as a reusable Create React App frontend.</li>
+            </ul>
+            <div class="project-links"><a href="https://github.com/FariaMobeen/CalgaryNewComerKiosk" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
+          </article>
+
           <article class="proj">
             <h3>EventBlitz</h3>
-            <p class="meta">March 2024</p>
-            <ul class="stack"><li>Java</li><li>Spring Boot</li><li>ReactJS</li><li>Cloud SQL</li><li>JUnit</li><li>Jest</li></ul>
-            <p>An event management web app, led end to end.</p>
+            <p class="meta">Event management web application</p>
+            <ul class="stack"><li>Java</li><li>React</li><li>Spring concepts</li><li>JUnit</li><li>Jest</li></ul>
+            <p>An event management application for organizing event details and supporting user workflows.</p>
             <ul>
-              <li>Reached 95% implementation accuracy with a design document aligned to MVC and microservices architecture.</li>
-              <li>Reached 90% test coverage by applying test-driven development with JUnit and Jest.</li>
+              <li>Developed the application across JavaScript, Java, HTML and CSS.</li>
+              <li>Applied MVC-oriented design and test-driven development practices.</li>
             </ul>
+            <div class="project-links">
+              <a href="https://yuja.ucalgary.ca/V/Video?v=1029640&node=5474361&a=184032784" target="_blank" rel="noopener"><svg class="icon-outbound icon" aria-hidden="true"><use href="#icon-outbound"></use></svg>View live demo</a>
+              <a href="https://github.com/FariaMobeen/EventBlitz" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a>
+            </div>
           </article>
 
           <article class="proj">
             <h3>AI Story Generator</h3>
-            <p class="meta">April 2023</p>
-            <ul class="stack"><li>ReactJS</li><li>AWS Lambda</li><li>OpenAI</li><li>DynamoDB</li><li>Terraform</li><li>Python</li></ul>
-            <p>A web app that turns user input into prompts for the OpenAI API.</p>
+            <p class="meta">Serverless AI application</p>
+            <ul class="stack"><li>React</li><li>Python</li><li>AWS Lambda</li><li>DynamoDB</li><li>Polly</li><li>Terraform</li></ul>
+            <p>A full-stack application that generates fictional stories or obituaries and converts generated text into speech.</p>
             <ul>
-              <li>Reduced response time by 30% with an AWS Lambda backend.</li>
-              <li>Cut deployment time by 25% by provisioning the backend with Terraform.</li>
+              <li>Integrated OpenAI-compatible text generation, Amazon Polly and Cloudinary.</li>
+              <li>Provisioned AWS resources and serverless functions with Terraform.</li>
             </ul>
+            <div class="project-links">
+              <a href="https://yuja.ucalgary.ca/V/Video?v=940906&node=5005151&a=186452552&autoplay=1" target="_blank" rel="noopener"><svg class="icon-outbound icon" aria-hidden="true"><use href="#icon-outbound"></use></svg>View live demo</a>
+              <a href="https://github.com/FariaMobeen/AI-Story-Generator" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <h3>Microcontroller LED Control</h3>
+            <p class="meta">Embedded systems application</p>
+            <ul class="stack"><li>C</li><li>Microcontrollers</li><li>UART</li><li>Timers</li><li>I/O</li></ul>
+            <p>Low-level C firmware for controlling LEDs and hardware behavior through microcontroller peripherals.</p>
+            <ul>
+              <li>Worked with clock configuration, GPIO, UART and timing delays.</li>
+              <li>Separated hardware functionality into reusable C modules and headers.</li>
+            </ul>
+            <div class="project-links"><a href="https://github.com/FariaMobeen/Microcontroller-LED-Control" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
+          </article>
+
+          <article class="proj">
+            <h3>Automated Veterinary Scheduler</h3>
+            <p class="meta">Java scheduling application</p>
+            <ul class="stack"><li>Java</li><li>OOP</li><li>Swing</li><li>JUnit</li></ul>
+            <p>A Java system for generating a veterinary feeding schedule from animal care requirements.</p>
+            <ul>
+              <li>Modeled animal types and care rules with object-oriented Java classes.</li>
+              <li>Included scheduling logic, GUI components and automated test coverage.</li>
+            </ul>
+            <div class="project-links"><a href="https://github.com/FariaMobeen/Automated-Vet-Scheduler" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
+          </article>
+
+          <article class="proj">
+            <h3>Lotion Notes Plus</h3>
+            <p class="meta">Serverless notes application</p>
+            <ul class="stack"><li>React</li><li>Python</li><li>AWS Lambda</li><li>DynamoDB</li><li>Terraform</li><li>Google OAuth</li></ul>
+            <p>A cloud-backed notes application with Google sign-in and create, read, update and delete operations.</p>
+            <ul>
+              <li>Built authentication and note APIs using AWS Lambda and DynamoDB.</li>
+              <li>Provisioned infrastructure with Terraform and deployed the React frontend to Netlify.</li>
+            </ul>
+            <div class="project-links"><a href="https://github.com/FariaMobeen/Lotion-plus-netlify" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
           </article>
         </div>
       </div>
@@ -364,12 +562,15 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
     <p class="lead">The quickest way to reach me is email.</p>
     <div class="copyrow">
       <span class="email" id="emailText">fariamobeen124@gmail.com</span>
-      <button class="btn primary" id="copyBtn" type="button">Copy email</button>
+      <button class="btn primary" id="copyBtn" type="button">
+        <svg class="copy-icon" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        <span>Copy email</span>
+      </button>
     </div>
     <p class="note" id="copyNote" role="status" aria-live="polite"></p>
     <div class="links">
       <a href="https://linkedin.com/in/faria-mobeen" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/FariaMobeen" rel="noopener">GitHub</a>
+      <a href="https://github.com/FariaMobeen" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> GitHub</a>
       <a href="mailto:fariamobeen124@gmail.com">Open mail app</a>
     </div>
     <div class="foot">Faria Mobeen · Calgary, AB</div>
@@ -381,6 +582,7 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
   var btn = document.getElementById("copyBtn");
   var note = document.getElementById("copyNote");
   var txt = document.getElementById("emailText");
+  var label = btn.querySelector("span");
   function selectText() {
     var range = document.createRange();
     range.selectNodeContents(txt);
@@ -396,12 +598,44 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
     try {
       navigator.clipboard.writeText(txt.textContent.trim()).then(function () {
         note.textContent = "Email address copied.";
+        label.textContent = "Copied";
+        window.setTimeout(function () { label.textContent = "Copy email"; }, 1800);
       }, blocked);
     } catch (e) {
       blocked();
     }
   });
 })();
+
+(function () {
+  var toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var dark = theme === "dark";
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    toggle.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+  toggle.addEventListener("click", function () {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+  });
+
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
+  if (media.addEventListener) {
+    media.addEventListener("change", function (event) {
+      var saved = null;
+      try { saved = localStorage.getItem("portfolio-theme"); } catch (e) {}
+      if (!saved) applyTheme(event.matches ? "dark" : "light");
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
