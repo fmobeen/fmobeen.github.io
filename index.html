@@ -426,6 +426,31 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
 
         <div class="project-grid">
           <article class="proj">
+            <h3>Log Anomaly Analyzer</h3>
+            <p class="meta">Full-stack observability application · Dec 2026</p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>Pandas</li><li>NumPy</li><li>MongoDB</li><li>TypeScript</li><li>TailwindCSS</li><li>Docker</li></ul>
+            <p>An async log-ingestion and anomaly-detection platform for identifying latency spikes, error bursts and traffic anomalies across distributed services.</p>
+            <ul>
+              <li>Added Pydantic schema validation and 50,000-record upload bounds for JSON and NDJSON inputs.</li>
+              <li>Detected anomalies with rolling Z-scores across one-minute service buckets and linked trace IDs for triage.</li>
+              <li>Built a React, TypeScript and TailwindCSS dashboard for P95 latency, status distributions and root-cause logs.</li>
+            </ul>
+            <div class="project-links"><a href="https://github.com/fmobeen/Full-Stack-Observability-Log-Anomaly-Analyzer" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
+          </article>
+
+          <article class="proj">
+            <h3>AI API &amp; Doc Assistant</h3>
+            <p class="meta">Retrieval-augmented generation assistant · Dec 2026</p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>Gemini</li><li>React</li><li>TypeScript</li><li>TailwindCSS</li><li>Docker Compose</li></ul>
+            <p>A documentation search assistant that helps developers find API parameters, authentication rules and schemas across OpenAPI specifications and Markdown docs.</p>
+            <ul>
+              <li>Built an ingestion service that indexes OpenAPI specs by endpoint and Markdown documents by heading.</li>
+              <li>Used Gemini embeddings and pgvector cosine similarity with a 0.35 confidence threshold to return cited answers for strong matches and safe fallbacks otherwise.</li>
+              <li>Created a React chat interface to filter documents and inspect source citations, packaged with Docker Compose for local setup.</li>
+            </ul>
+          </article>
+
+          <article class="proj">
             <h3>Blood Donation CRUD</h3>
             <p class="meta">C# full-stack application</p>
             <ul class="stack"><li>C#</li><li>.NET</li><li>Entity Framework</li><li>SQLite</li></ul>
