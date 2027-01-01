@@ -12,9 +12,14 @@
   })();
 </script>
 <style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Faria Mobeen | Software Engineer</title>
+<title>Faria Mobeen | Software Engineer, Java and Cloud | Calgary</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Faria Mobeen is a software engineer in Calgary working on Java microservices, cloud migrations and observability.">
+<meta name="description" content="Faria Mobeen is a software engineer in Calgary who builds Java and Spring Boot services and runs them on Kubernetes. Bell, Voltex Solutions, Symend.">
+<link rel="canonical" href="https://fmobeen.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fmobeen.github.io/">
+<meta property="og:title" content="Faria Mobeen | Software Engineer, Java and Cloud">
+<meta property="og:description" content="Java and Spring Boot services, zero-downtime cloud migrations, and a 73-second dashboard cut to 3.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <style>
 /* Layout: editorial ledger. A narrow label column on the left, a reading column on the right, hairline rules between entries. Grounded cards for projects, a tan band for honors, a forest band for contact. */
@@ -27,6 +32,8 @@
   --forest:#314021;   /* structure, buttons, headers */
   --olive:#617246;    /* secondary: borders, feature card */
   --pink:#C09BAC;     /* hover, active, tags, highlights */
+  --on-pink:#0C0D07;  /* text on pink, both themes */
+  --on-forest:#F7F1EB; /* text on a forest fill */
   --rule:#D8C6BA;
   --rule-dark:#B9A799;
   --display:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
@@ -42,6 +49,7 @@ html[data-theme="dark"]{
   --forest:#AEBB82;
   --olive:#9AAA70;
   --pink:#D1A6B8;
+  --on-forest:#171A14;
   --rule:#343829;
   --rule-dark:#4A4E3C;
   color-scheme:dark;
@@ -68,6 +76,7 @@ html[data-theme="dark"] .contact{
   background:#20251A;
   border-top:1px solid var(--rule);
 }
+html[data-theme="dark"] .contact .foot,html[data-theme="dark"] .contact .note{color:var(--muted)}
 html[data-theme="dark"] .theme-toggle{
   box-shadow:0 5px 14px rgba(0,0,0,.22);
 }
@@ -76,10 +85,10 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--canvas);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased;transition:background-color .25s ease,color .25s ease}
 h1,h2,h3,p,ul,dl,dd{margin:0}
 ul{padding:0}
-::selection{background:var(--pink);color:var(--ink)}
+::selection{background:var(--pink);color:var(--on-pink)}
 
 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--olive);border-radius:2px;transition:color .2s ease,background-color .2s ease,text-decoration-color .2s ease}
-a:hover{background-color:var(--pink);color:var(--ink);text-decoration-color:transparent}
+a:hover{background-color:var(--pink);color:var(--on-pink);text-decoration-color:transparent}
 :focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:2px}
 
 .wrap{max-width:70rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -87,30 +96,31 @@ a:hover{background-color:var(--pink);color:var(--ink);text-decoration-color:tran
 /* header */
 .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.75rem;padding-block:1.5rem}
 .brand{font:700 1.05rem/1.3 var(--display);letter-spacing:-.01em;text-decoration:none;color:var(--forest)}
-.brand:hover{color:var(--ink)}
+.brand:hover{color:var(--on-pink)}
 .nav{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem}
 .nav-actions{display:flex;align-items:center;gap:.85rem}
 .nav a{font:500 .92rem/1.5 var(--body);color:var(--muted);text-decoration:none;padding:.05em .3em;margin:-.05em -.3em}
-.nav a:hover{color:var(--ink);background-color:var(--pink)}
+.nav a:hover{color:var(--on-pink);background-color:var(--pink)}
 .nav a{position:relative}
 .nav a::after{content:"";position:absolute;left:.3em;right:.3em;bottom:-.18rem;height:1px;background:var(--forest);transform:scaleX(0);transform-origin:right;transition:transform .22s ease}
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid var(--rule-dark);border-radius:999px;background:var(--tan);color:var(--forest);cursor:pointer;box-shadow:0 4px 12px rgba(49,64,33,.06);transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
-.theme-toggle:hover{transform:translateY(-1px);background:var(--pink);border-color:var(--forest);box-shadow:0 7px 16px rgba(49,64,33,.12)}
+.theme-toggle:hover{transform:translateY(-1px);background:var(--pink);color:var(--on-pink);border-color:var(--forest);box-shadow:0 7px 16px rgba(49,64,33,.12)}
 .theme-toggle svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .theme-toggle .icon-moon{display:none}
 html[data-theme="dark"] .theme-toggle .icon-sun{display:none}
 html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem 4.5rem;align-items:end;padding-block:4rem 4.5rem;border-top:1px solid var(--rule)}
-.hero h1{font:700 clamp(2.1rem,5.4vw,3.7rem)/1.06 var(--display);letter-spacing:-.025em;text-wrap:balance;max-width:19ch;margin-bottom:1.4rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:3rem 4.5rem;align-items:end;padding-block:3rem 3.5rem;border-top:1px solid var(--rule)}
+.hero h1{font:700 clamp(2rem,4.6vw,3.2rem)/1.08 var(--display);letter-spacing:-.025em;text-wrap:balance;max-width:19ch;margin-bottom:1.4rem}
 .lede{font-size:1.1875rem;line-height:1.6;max-width:34rem;margin-bottom:2rem}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem}
 .btn{display:inline-block;font:600 .95rem/1 var(--body);padding:.85rem 1.25rem;border-radius:4px;border:1px solid var(--forest);color:var(--forest);background:transparent;text-decoration:none;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
-.btn:hover{background-color:var(--pink);border-color:var(--pink);color:var(--ink)}
-.btn.primary{background-color:var(--forest);border-color:var(--forest);color:var(--paper)}
-.btn.primary:hover{background-color:var(--pink);border-color:var(--pink);color:var(--ink)}
+.btn:hover{background-color:var(--pink);border-color:var(--pink);color:var(--on-pink)}
+.btn.primary{background-color:var(--forest);border-color:var(--forest);color:var(--on-forest)}
+.btn.primary:hover{background-color:var(--pink);border-color:var(--pink);color:var(--on-pink)}
+.kicker{font:500 .85rem/1.6 var(--mono);color:var(--forest);margin-bottom:.9rem}
 .glance{border-top:1px solid var(--rule-dark)}
 .glance div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;padding-block:.8rem;border-bottom:1px solid var(--rule-dark)}
 .glance dt{font:500 .72rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--forest)}
@@ -153,6 +163,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
 .proj ul{padding-left:1.15rem;max-width:44rem}
 .proj li{margin-bottom:.45rem;padding-left:.15rem}
 .proj li::marker{color:var(--olive)}
+.proj .meta+.stack{margin-top:.9rem}
 .proj .stack{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding-left:0;max-width:none;margin-bottom:1.1rem}
 .proj .stack li{margin:0;padding:.35rem .5rem;border-radius:999px;background:rgba(192,155,172,.38);border:1px solid rgba(49,64,33,.12);color:var(--ink);font:500 .75rem/1 var(--mono);transition:transform .18s ease,background-color .18s ease}
 .proj:hover .stack li{background:rgba(192,155,172,.68)}
@@ -162,15 +173,15 @@ html[data-theme="dark"] .theme-toggle .icon-moon{display:block}
 .feature h3{font-size:1.5rem}
 .feature .meta,.feature li::marker{color:var(--paper)}
 .feature :focus-visible{outline-color:var(--paper)}
-.feature .project-links a{color:var(--paper);border-color:rgba(247,241,235,.55)}
-.feature .project-links a:hover{color:var(--ink);border-color:var(--pink)}
+.feature .project-links a{background:transparent;color:var(--paper);border-color:rgba(247,241,235,.55)}
+.feature .project-links a:hover{color:var(--on-pink);border-color:var(--pink)}
 .pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.25rem}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
 .project-grid .proj{display:flex;flex-direction:column}
 .project-grid .proj p:last-of-type{margin-bottom:0}
 .project-links{display:flex;flex-wrap:wrap;gap:.65rem 1rem;margin-top:auto;padding-top:1.15rem}
 .project-links a{display:inline-flex;align-items:center;gap:.45rem;min-height:2.25rem;padding:.45rem .7rem;border:1px solid var(--olive);border-radius:4px;background:rgba(247,241,235,.22);font:600 .84rem/1.5 var(--body);text-decoration:none;transition:transform .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
-.project-links a:hover{transform:translateY(-2px);background:var(--pink);border-color:var(--forest);box-shadow:0 7px 16px rgba(49,64,33,.12);text-decoration:none}
+.project-links a:hover{transform:translateY(-2px);background:var(--pink);color:var(--on-pink);border-color:var(--forest);box-shadow:0 7px 16px rgba(49,64,33,.12);text-decoration:none}
 .icon{width:1rem;height:1rem;flex:0 0 1rem;fill:currentColor}
 .icon-outbound{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .feature-link{color:var(--paper);text-decoration-color:var(--pink)}
@@ -179,8 +190,20 @@ summary{display:flex;align-items:center;gap:.55rem;width:fit-content;margin-left
 summary::-webkit-details-marker{display:none}
 summary::before{content:"+";width:1ch;font-family:var(--mono);color:inherit}
 details[open] summary::before{content:"\2013"}
-summary:hover{background-color:var(--pink);color:var(--ink)}
+summary:hover{background-color:var(--pink);color:var(--on-pink)}
 details p{margin:.7rem 0 0;font:400 .84rem/1.85 var(--mono);color:inherit}
+
+/* project write-ups: problem, architecture, result */
+.case{display:grid;gap:.85rem;margin-bottom:1.1rem}
+.case dt{font:500 .72rem/1.9 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.case dd{max-width:44rem}
+.shot{display:block;width:100%;height:auto;margin-bottom:1.25rem;border-radius:5px;border:1px solid rgba(247,241,235,.3)}
+
+/* about */
+.about p{max-width:40rem;margin-bottom:1rem}
+.about blockquote{margin:1.6rem 0 0;padding-left:1.25rem;border-left:3px solid var(--pink);max-width:40rem}
+.about blockquote p{font:500 1.15rem/1.5 var(--display);margin-bottom:.4rem}
+.about cite{font-style:normal;color:var(--muted);font-size:.92rem}
 
 /* skills */
 .skills>div{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.4rem 1.5rem;padding-block:.95rem;border-top:1px solid var(--rule)}
@@ -196,7 +219,7 @@ details p{margin:.7rem 0 0;font:400 .84rem/1.85 var(--mono);color:inherit}
 .honors li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.1rem 1.5rem;padding-block:.8rem;border-top:1px solid var(--rule-dark)}
 .honors b{font-weight:600}
 .honors span{color:var(--muted);font-size:.95rem}
-mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2px}
+mark{background:var(--pink);color:var(--on-pink);padding:.05em .3em;border-radius:2px}
 
 /* contact on a forest band */
 .contact{background:var(--forest);color:var(--paper)}
@@ -204,10 +227,10 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
 .contact h2{font:700 clamp(1.7rem,4vw,2.6rem)/1.12 var(--display);letter-spacing:-.02em;text-wrap:balance;max-width:20ch;margin-bottom:1rem;color:var(--paper)}
 .contact .lead{max-width:34rem;margin-bottom:1.6rem}
 .contact a{text-decoration-color:var(--pink)}
-.contact a:hover{background-color:var(--pink);color:var(--ink);text-decoration-color:transparent}
+.contact a:hover{background-color:var(--pink);color:var(--on-pink);text-decoration-color:transparent}
 .contact :focus-visible{outline-color:var(--pink)}
-.contact .btn.primary{background-color:var(--paper);border-color:var(--paper);color:var(--forest)}
-.contact .btn.primary:hover{background-color:var(--pink);border-color:var(--pink);color:var(--ink)}
+.contact .btn.primary{background-color:var(--paper);border-color:var(--paper);color:#314021}
+.contact .btn.primary:hover{background-color:var(--pink);border-color:var(--pink);color:var(--on-pink)}
 .btn{position:relative;overflow:hidden}
 .btn::after{content:"";position:absolute;inset:-50% auto -50% -80%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transform:rotate(18deg);transition:left .55s ease}
 .btn:hover::after{left:145%}
@@ -243,8 +266,8 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
   .nav a{min-height:44px;display:inline-flex;align-items:center;padding:.25rem .35rem;font-size:.82rem}
   .nav a::after{display:none}
   .theme-toggle{width:44px;height:44px;flex:0 0 44px}
-  .hero{padding-block:2.25rem 2.75rem}
-  .hero h1{font-size:clamp(2rem,11vw,2.75rem);margin-bottom:1.1rem}
+  .hero{padding-block:1.75rem 2.25rem}
+  .hero h1{font-size:clamp(1.8rem,8.4vw,2.3rem);margin-bottom:1rem}
   .lede{font-size:1.05rem;margin-bottom:1.5rem}
   .cta{gap:.65rem}
   .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
@@ -293,9 +316,9 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
       <a class="brand" href="#top">Faria Mobeen</a>
       <div class="nav-actions">
         <nav class="nav" aria-label="Sections">
-          <a href="#results">Results</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
+          <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -311,18 +334,21 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
 <main id="top">
   <section class="wrap hero" aria-labelledby="headline">
     <div>
-      <h1 id="headline">Backend and cloud engineer who ships zero-downtime migrations and faster systems.</h1>
-      <p class="lede">Junior Software Engineer at Bell in Calgary. I build Java and Spring Boot services, .NET and React applications, and the AWS, GCP and DevOps pipelines that carry them to production.</p>
+      <p class="kicker">Software Engineer: backend, full-stack and platform</p>
+      <h1 id="headline">I build Java services and move them to the cloud without downtime.</h1>
+      <p class="lede">Most recently at Bell, I moved Java services to Kubernetes and retired legacy servers, lowering hosting, licensing and API costs. Before that, I took a power plant dashboard from 73 seconds to 3.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">View projects</a>
-        <a href="#contact">Contact me</a>
+        <a href="https://github.com/fmobeen" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/faria-mobeen/" rel="noopener">LinkedIn</a>
+        <a href="#contact">Email me</a>
       </div>
     </div>
     <dl class="glance">
-      <div><dt>Role</dt><dd>Junior Software Engineer, Bell</dd></div>
+      <div><dt>Focus</dt><dd>Backend, full-stack and platform engineering</dd></div>
       <div><dt>Based</dt><dd>Calgary, AB</dd></div>
-      <div><dt>Studied</dt><dd>B.Sc. Software Engineering, University of Calgary</dd></div>
-      <div><dt>Honors</dt><dd>Gold Medal, Software Engineering Capstone. Rhodes Scholarship nominee.</dd></div>
+      <div><dt>Stack</dt><dd>Java, Spring Boot, Python, React, TypeScript, PostgreSQL, Docker, Kubernetes, GCP</dd></div>
+      <div><dt>Studied</dt><dd>B.Sc. Software Engineering, University of Calgary. Capstone Gold Medal.</dd></div>
     </dl>
   </section>
 
@@ -331,10 +357,10 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
       <h2 id="results-h">Selected results</h2>
       <div class="col">
         <ul class="ledger">
-          <li><b>96%</b><span>Drop in processing time for power plant monitoring dashboards, from 73 seconds to 3<small>Voltex Solutions</small></span></li>
-          <li><b>$20,000</b><span>Saved each year in monitoring costs by retiring unused tooling<small>Symend</small></span></li>
-          <li><b>18K/day</b><span>Unauthorized legacy API requests eliminated, with zero downtime<small>Bell</small></span></li>
-          <li><b>$97</b><span>Working prototype built under a $3,000 budget, against $1,000 competitor products<small>Capstone project, Gold Medal</small></span></li>
+          <li><b>73s to 3s</b><span>Processing time for live power plant dashboards used by Alberta energy providers, a 96% cut<small>Voltex Solutions</small></span></li>
+          <li><b>3 servers</b><span>Legacy servers retired and Java services moved from OpenShift to GKE, with zero downtime and lower running costs<small>Bell</small></span></li>
+          <li><b>60%</b><span>Less deployment time after splitting legacy Java applications into Docker microservices<small>Bell</small></span></li>
+          <li><b>18K/day</b><span>Unauthorized legacy API requests traced and shut off, with zero downtime<small>Bell</small></span></li>
         </ul>
       </div>
     </div>
@@ -345,24 +371,26 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
       <h2 id="experience-h">Experience</h2>
       <div class="col">
         <article class="role">
-          <header><h3>Junior Software Engineer</h3><span class="when">Oct 2025 – October 2026</span></header>
+          <header><h3>Junior Java Developer</h3><span class="when">Oct 2025 – Oct 2026</span></header>
           <p class="where">Bell, Calgary, AB</p>
           <ul>
-            <li>Eliminated 18K/day of unauthorized legacy API traffic by tracing requests in Dynatrace across 3 production servers and retiring the exposed credential, with zero downtime.</li>
-            <li>Migrated Java microservices from OpenShift to Kubernetes (GKE) on GCP across Dev, UAT and Prod with zero downtime, and resolved a network-whitelisting defect that was blocking a third-party REST API.</li>
-            <li>Restored UAT sign-off within the same sprint by debugging and refactoring a JWT/RSA authentication failure that was blocking QA releases.</li>
-            <li>Built end-to-end observability for 2 microservices with correlation-ID logging and Logstash/Kibana, replacing deprecated distributed tracing.</li>
-            <li>Reached 100% response parity between legacy SOAP and modernized REST services by isolating a routing-SDK configuration gap.</li>
+            <li>Migrated Java microservices from OpenShift to Kubernetes (GKE) on GCP across Dev, UAT and Prod with zero downtime, lowering licensing and hosting costs.</li>
+            <li>Retired 3 legacy servers with zero downtime, removing their running costs, by moving callers to GCP services and a feature-flagged REST layer that kept the old API contract.</li>
+            <li>Cut Google Maps API calls by 75%, and the bill that came with them, by sending geocoding to internal Java services first and keeping Google as the fallback.</li>
+            <li>Reduced deployment time by 60% by splitting legacy Java applications into Docker microservices shipped through GitLab CI/CD.</li>
+            <li>Traced 18K/day of unauthorized legacy API traffic in Dynatrace, retired the old access key, and secured the replacement endpoints with PBKDF2-hashed credentials and IP/token allowlists.</li>
+            <li>Raised address-autocomplete match rates by 15% in a Spring WebFlux service by normalizing and retrying queries before the fallback.</li>
+            <li>Replaced a manual multi-team handoff with a daily Kubernetes CronJob that builds, tests and publishes map datasets from PostgreSQL, with automatic rollback.</li>
           </ul>
-          <p class="tags">Dynatrace · GKE · OpenShift · Docker · GitLab CI/CD · Spring Boot · ELK</p>
+          <p class="tags">Java · Spring Boot · WebFlux · GKE · OpenShift · Docker · GitLab CI/CD · PostgreSQL · Dynatrace · ELK</p>
         </article>
 
         <article class="role">
           <header><h3>Software and Hardware Engineer</h3><span class="when">Jul 2025 – Oct 2025</span></header>
           <p class="where">Voltex Solutions, Calgary, AB</p>
           <ul>
-            <li>Cut real-time monitoring processing time by 96% (73s to 3s) for Alberta power plant dashboards serving top energy providers, with database indexes and bulk upserts.</li>
-            <li>Improved data accuracy on high-volume energy datasets by building automated validation routines that removed invalid records before they reached production dashboards.</li>
+            <li>Cut dashboard processing time by 96% (73s to 3s) for Alberta energy providers monitoring live power plants, using database indexes, bulk upserts and caching.</li>
+            <li>Added automated validation on incoming plant telemetry, so bad records are stopped before they reach energy reporting.</li>
           </ul>
           <p class="tags">Database indexing · Bulk upserts · Caching · Data validation</p>
         </article>
@@ -371,12 +399,12 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
           <header><h3>Software Developer Intern</h3><span class="when">Mar 2025 – May 2025</span></header>
           <p class="where">Noralta Technologies, Calgary, AB</p>
           <ul>
-            <li>Improved data access speed by 35% by building and deploying a .NET REST API for Cassandra.</li>
-            <li>Cut deployment time by 30% across three environments and reduced manual deployment effort by 50% with YAML CI/CD pipelines and Docker automation on ADO.</li>
-            <li>Increased test coverage by 90% with unit, integration and Playwright end-to-end tests.</li>
-            <li>Kept delivery 100% on time as product owner and sprint lead.</li>
+            <li>Sped up data access by 35% by building C# Web APIs and a .NET service layer over Cassandra.</li>
+            <li>Cut deployment time by 30% and manual deployment effort by 50% with YAML pipelines and automated Docker deployments in Azure DevOps.</li>
+            <li>Raised test coverage to 95% with unit, integration and Playwright end-to-end tests.</li>
+            <li>Acted as product owner: prioritized the backlog, led planning and reviews, and delivered 100% of sprint commitments on time.</li>
           </ul>
-          <p class="tags">.NET · Cassandra · Docker · ADO pipelines · Playwright</p>
+          <p class="tags">C# · .NET · Cassandra · Docker · Azure DevOps · Playwright</p>
         </article>
 
         <article class="role">
@@ -391,14 +419,22 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
         </article>
 
         <article class="role">
-          <header><h3>Backend, Frontend and Wireless Intern</h3><span class="when">2022 – 2024</span></header>
-          <p class="where">Bell Canada and Bell Mobility, Calgary, AB</p>
+          <header><h3>Software Developer Intern, Frontend then Backend</h3><span class="when">May 2023 – Aug 2024</span></header>
+          <p class="where">Bell, Calgary, AB</p>
           <ul>
             <li>Built Java microservices on RabbitMQ and PostgreSQL that replaced manual geospatial data transfers, scheduled with Kubernetes CronJobs.</li>
-            <li>Boosted modem reboot simulation efficiency by 30% in a React/Java web application, and cut integration issues by 20% with Postman-driven testing.</li>
-            <li>Automated manual Excel reporting with VBA macros while resolving cell tower alarms with field technicians.</li>
+            <li>Cut modem reboot simulation runtime by 30% by refactoring a React and Java web application.</li>
+            <li>Reduced integration defects by 20% by adding Postman component tests before merge, and led code reviews across a large legacy codebase.</li>
           </ul>
-          <p class="tags">RabbitMQ · PostgreSQL · Kubernetes CronJobs · React · Postman · ReadyAPI</p>
+          <p class="tags">Java · RabbitMQ · PostgreSQL · Kubernetes · Docker · React · Postman · ReadyAPI</p>
+        </article>
+
+        <article class="role">
+          <header><h3>Wireless Specialist Intern</h3><span class="when">May 2022 – Aug 2022</span></header>
+          <p class="where">Bell Mobility, Calgary, AB</p>
+          <ul>
+            <li>Resolved cell tower alarms with field technicians in real time, and automated manual Excel reporting with VBA.</li>
+          </ul>
         </article>
       </div>
     </div>
@@ -409,48 +445,61 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
       <h2 id="projects-h">Projects</h2>
       <div class="col">
         <article class="proj feature">
-          <h3>Smart Hydroponic System</h3>
-          <p class="meta">Gold Medal, 2025 Engineering Design Fair · Sept 2024 – Apr 2025</p>
-          <ul class="stack"><li>React Native</li><li>AWS</li><li>IoT</li><li>GraphQL</li></ul>
-          <p>A custom PCB, a React Native app and an AWS backend for real-time monitoring and control of a hydroponic system.</p>
-          <ul>
-            <li>Enabled real-time device control with AWS AppSync (GraphQL), DynamoDB, Lambda and IoT Core.</li>
-            <li>Reached millisecond-level actuator response with under 5% packet loss by streaming live sensor data over MQTT.</li>
-            <li>Delivered a $97 working prototype under a $3,000 budget, undercutting $1,000 competitor products.</li>
-          </ul>
+          <h3>Log Anomaly Analyzer</h3>
+          <p class="meta">Full-stack observability platform · Dec 2026</p>
+          <img class="shot" src="assets/log-anomaly-dashboard.webp" width="1400" height="663" alt="Dashboard showing 3,583 requests, 179 ms P95 latency, a 9.46% error rate, a latency spike over time and HTTP status counts for four services.">
+          <ul class="stack"><li>Java 21</li><li>Spring Boot</li><li>Kafka</li><li>Redis</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>MongoDB</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
+          <dl class="case">
+            <div><dt>Problem</dt><dd>When several services fail at once, raw logs do not tell you which one to look at first.</dd></div>
+            <div><dt>Architecture</dt><dd>A Spring Boot service publishes logs to Kafka (4 partitions, concurrent consumers, retries and a dead-letter topic). A FastAPI service flags latency spikes, 5xx bursts and traffic surges with rolling Z-scores. Raw logs live in MongoDB, alert history in PostgreSQL, and login runs through Keycloak with OAuth2 and PKCE.</dd></div>
+            <div><dt>Result</dt><dd>Redis caching cut P95 API latency by 98.9%, from 2,171 ms to 25 ms, and raised throughput 4.8x in local k6 load tests. Uploads of up to 50,000 records are validated before processing.</dd></div>
+          </dl>
           <details>
-            <summary>Components</summary>
-            <p>Custom PCB · MQTT · AWS IoT Core · Lambda · AppSync (GraphQL) · DynamoDB · React Native app</p>
+            <summary>Testing and operations</summary>
+            <p>JUnit · Testcontainers · pytest · k6 · GitHub Actions CI · Micrometer · Prometheus · Grafana · Docker Compose</p>
           </details>
+          <div class="project-links"><a href="https://github.com/fmobeen/Full-Stack-Observability-Log-Anomaly-Analyzer" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
         </article>
 
         <div class="project-grid">
           <article class="proj">
-            <h3>Log Anomaly Analyzer</h3>
-            <p class="meta">Full-stack observability application · Dec 2026</p>
-            <ul class="stack"><li>Python</li><li>FastAPI</li><li>Pandas</li><li>NumPy</li><li>MongoDB</li><li>TypeScript</li><li>TailwindCSS</li><li>Docker</li></ul>
-            <p>An async log-ingestion and anomaly-detection platform for identifying latency spikes, error bursts and traffic anomalies across distributed services.</p>
-            <ul>
-              <li>Added Pydantic schema validation and 50,000-record upload bounds for JSON and NDJSON inputs.</li>
-              <li>Detected anomalies with rolling Z-scores across one-minute service buckets and linked trace IDs for triage.</li>
-              <li>Built a React, TypeScript and TailwindCSS dashboard for P95 latency, status distributions and root-cause logs.</li>
-            </ul>
-            <div class="project-links"><a href="https://github.com/fmobeen/Full-Stack-Observability-Log-Anomaly-Analyzer" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
+            <h3>Smart Hydroponic System</h3>
+            <p class="meta"><mark>Gold Medal</mark> 2025 Engineering Design Fair</p>
+            <ul class="stack"><li>React Native</li><li>AWS IoT Core</li><li>Lambda</li><li>AppSync (GraphQL)</li><li>DynamoDB</li><li>MQTT</li><li>Custom PCB</li></ul>
+            <dl class="case">
+              <div><dt>Problem</dt><dd>Competing hydroponic systems cost about $1,000.</dd></div>
+              <div><dt>Architecture</dt><dd>A custom PCB streams sensor data over MQTT to AWS. A React Native app shows live conditions and controls the hardware remotely.</dd></div>
+              <div><dt>Result</dt><dd>A working prototype for $97 against a $3,000 budget, with millisecond-level actuator response and under 5% packet loss.</dd></div>
+            </dl>
           </article>
 
           <article class="proj">
             <h3>AI API &amp; Doc Assistant</h3>
-            <p class="meta">Retrieval-augmented generation assistant · Dec 2026</p>
-            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>Gemini</li><li>React</li><li>TypeScript</li><li>TailwindCSS</li><li>Docker Compose</li></ul>
-            <p>A documentation search assistant that helps developers find API parameters, authentication rules and schemas across OpenAPI specifications and Markdown docs.</p>
-            <ul>
-              <li>Built an ingestion service that indexes OpenAPI specs by endpoint and Markdown documents by heading.</li>
-              <li>Used Gemini embeddings and pgvector cosine similarity with a 0.35 confidence threshold to return cited answers for strong matches and safe fallbacks otherwise.</li>
-              <li>Created a React chat interface to filter documents and inspect source citations, packaged with Docker Compose for local setup.</li>
-            </ul>
+            <p class="meta">Retrieval-augmented generation (RAG) · Dec 2026</p>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>Gemini</li><li>React</li><li>TypeScript</li><li>Docker</li></ul>
+            <dl class="case">
+              <div><dt>Problem</dt><dd>Finding one parameter or auth rule across API specs and docs is slow, and a chatbot that guesses makes it worse.</dd></div>
+              <div><dt>Architecture</dt><dd>OpenAPI specs are split by endpoint and Markdown by heading, embedded with Gemini, and searched with pgvector cosine similarity.</dd></div>
+              <div><dt>Result</dt><dd>Every answer cites its source. Below a 0.35 similarity score, it says the answer was not found instead of guessing.</dd></div>
+            </dl>
             <div class="project-links"><a href="https://github.com/fmobeen/AI-Powered-API-Engineering-Doc-Assistant" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>View source</a></div>
           </article>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="wrap cols">
+      <h2 id="about-h">About</h2>
+      <div class="col about">
+        <p>I started at Bell in 2022 on the wireless side, clearing cell tower alarms with field technicians. I came back as a frontend intern, then a backend intern, then a Java developer working on the services behind internal maps and address search.</p>
+        <p>The work I like best starts with something slow, fragile or stuck: a dashboard that takes 73 seconds, a login failure blocking a release, a server nobody is sure is safe to turn off. I trace it, fix it, and leave tests and logging behind so the next person has an easier time.</p>
+        <p>I also like the part before the code. At Noralta I was product owner for my team, setting backlog priorities and running planning and reviews. I am registered with APEGA as an Engineer in Training.</p>
+        <blockquote>
+          <p>“Faria connects well with others, communicates clearly, and adapts quickly to new situations.”</p>
+          <cite>Tyler Mitton, my manager at Voltex Solutions. <a href="https://www.linkedin.com/in/faria-mobeen/details/recommendations/" rel="noopener">Read all 4 recommendations on LinkedIn</a></cite>
+        </blockquote>
       </div>
     </div>
   </section>
@@ -460,12 +509,12 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
       <h2 id="skills-h">Skills</h2>
       <div class="col">
         <dl class="skills">
-          <div><dt>Languages</dt><dd>Java, C/C++, C#, Python, SQL, JavaScript/TypeScript, RISC-V Assembly, HTML/CSS, PHP</dd></div>
-          <div><dt>Backend</dt><dd>Spring Boot, .NET, Node.js, REST and SOAP APIs, RabbitMQ, Redis Streams, microservices architecture</dd></div>
-          <div><dt>Frontend</dt><dd>React, React Native, Bootstrap, TailwindCSS, Material-UI</dd></div>
-          <div><dt>Cloud and DevOps</dt><dd>AWS, GCP, Azure, Docker, Kubernetes (GKE), Terraform, Ansible, OpenShift, Jenkins, GitLab CI/CD, GitHub Actions</dd></div>
-          <div><dt>Data</dt><dd>PostgreSQL, Cassandra, DynamoDB, MongoDB, MySQL</dd></div>
-          <div><dt>Reliability and testing</dt><dd>Dynatrace, Datadog, ELK (Logstash/Kibana), ReadyAPI, Playwright, JUnit, Jest, Selenium, Postman, TDD</dd></div>
+          <div><dt>Languages</dt><dd>Java, Python, TypeScript/JavaScript, SQL, C#, C/C++, PHP</dd></div>
+          <div><dt>Backend</dt><dd>Spring Boot, Spring WebFlux, FastAPI, .NET, Node.js, Kafka, RabbitMQ, Redis, REST, SOAP and GraphQL APIs, OAuth2/OIDC, JWT</dd></div>
+          <div><dt>Frontend</dt><dd>React, React Native, TailwindCSS, Material-UI, Bootstrap</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>Kubernetes (GKE), Docker, GCP, AWS, Azure, OpenShift, Terraform, Ansible, GitLab CI/CD, GitHub Actions, Jenkins</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, pgvector, MongoDB, Cassandra, DynamoDB, MySQL, Pandas, NumPy</dd></div>
+          <div><dt>Reliability and testing</dt><dd>JUnit, Testcontainers, pytest, Playwright, Jest, Selenium, k6, Postman, ReadyAPI, Dynatrace, Datadog, ELK, Prometheus, Grafana</dd></div>
         </dl>
       </div>
     </div>
@@ -477,15 +526,16 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
       <div class="col">
         <div class="edu">
           <h3>B.Sc. Software Engineering</h3>
-          <p>University of Calgary, Calgary, AB</p>
+          <p>University of Calgary, Feb 2026. With Distinction, GPA 3.8/4.0.</p>
         </div>
         <ul class="honors">
-          <li><b><mark>Gold Medal</mark></b><span>Software Engineering Capstone</span></li>
+          <li><b><mark>Gold Medal</mark></b><span>Software Engineering Capstone, 2025 Engineering Design Fair</span></li>
           <li><b>Rhodes Scholarship</b><span>Nominee</span></li>
+          <li><b>Dean's List</b><span>2022, 2023, 2024 and 2025</span></li>
+          <li><b>Jason Lang Scholarship</b><span>Recipient</span></li>
+          <li><b>Hack the Change hackathon</b><span>Honourable mention, Best Use of APIs/Datasets</span></li>
           <li><b>Scholars Academy</b><span>Nominee</span></li>
-          <li><b>Hackathon Award</b><span>Best Use of APIs/Datasets</span></li>
-          <li><b>Dean's List</b><span>Academic honor</span></li>
-          <li><b>Jason Lang Scholarship</b><span>Scholarship</span></li>
+          <li><b>Engineer in Training</b><span>APEGA, since Jan 2026</span></li>
         </ul>
       </div>
     </div>
@@ -494,7 +544,7 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
 
 <footer class="contact" id="contact">
   <div class="wrap">
-    <h2>Let's build scalable, reliable software together.</h2>
+    <h2>Let's talk about what your team is building.</h2>
     <p class="lead">The quickest way to reach me is email.</p>
     <div class="copyrow">
       <span class="email" id="emailText">fariamobeen124@gmail.com</span>
@@ -505,8 +555,8 @@ mark{background:var(--pink);color:var(--ink);padding:.05em .3em;border-radius:2p
     </div>
     <p class="note" id="copyNote" role="status" aria-live="polite"></p>
     <div class="links">
-      <a href="https://linkedin.com/in/faria-mobeen" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/FariaMobeen" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> GitHub</a>
+      <a href="https://www.linkedin.com/in/faria-mobeen/" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/fmobeen" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg> GitHub</a>
       <a href="mailto:fariamobeen124@gmail.com">Open mail app</a>
     </div>
     <div class="foot">Faria Mobeen · Calgary, AB</div>
